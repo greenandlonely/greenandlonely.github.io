@@ -11,18 +11,21 @@ layout: default
                 {{ page.date | date: "%d.%m.%Y" }}
             </time>
         </div>
-        {% if page.tags != empty %}
-        <dl class="post__tags">
-            <dt class="is-visuallyhidden">Tags:</dt>
-            {% for tag in page.tags %}
-            <dd class="tag">{{ tag }}</dd>
-            {% comment %}<a href="/blog/tag/{{ tag }}" class="tag"></a>{% endcomment %}
-            {% endfor %}
-        </dl>
-        {% endif %}
       </header>
 
       {{ content }}
+
+      {% if page.tags != empty %}
+        <footer>
+          <dl class="post__tags">
+              <dt class="is-visuallyhidden">Tags:</dt>
+              {% for tag in page.tags %}
+              <dd class="tag">{{ tag }}</dd>
+              {% comment %}<a href="/blog/tag/{{ tag }}" class="tag"></a>{% endcomment %}
+              {% endfor %}
+          </dl>
+        </footer>
+      {% endif %}
     </article>
     <nav aria-label="blog post pagination" class="paging">
       <ul class="paging__list">

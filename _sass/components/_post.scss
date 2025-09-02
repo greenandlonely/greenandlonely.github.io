@@ -38,15 +38,11 @@
   }
 
   &__tags {
-    margin: 0;
+    margin: 0.75rem 0 0.25rem;
     display: flex;
+    justify-content: flex-end;
     gap: 0.5rem;
     padding-right: 0.5rem;
-    margin-bottom: 0.25rem;
-
-    @include media-query(desk) {
-      margin-bottom: 0;
-    }
   }
 
   &__link {

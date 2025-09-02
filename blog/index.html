@@ -17,18 +17,21 @@ flag: blog
                     <h3 class="post__title">{{ post.title }}</h3>
                     <time datetime="{{ post.date | date: "%Y-%m-%d" }}" class="post__date">{{ post.date | date: "%d.%m.%Y" }}</time>
                 </div>
-                {% if post.tags != empty %}
-                <dl class="post__tags">
-                    <dt class="is-visuallyhidden">Tags:</dt>
-                    {% for tag in post.tags %}
-                    <dd class="tag">{{ tag }}</dd>
-                    {% endfor %}
-                    {% comment %}<a href="/blog/tag/{{ tag }}" class="tag"></a>{% endcomment %}
-                </dl>
-                {% endif %}
             </header>
 
             {{ post.content }}
+            
+            {% if post.tags != empty %}
+            <footer>
+              <dl class="post__tags">
+                <dt class="is-visuallyhidden">Tags:</dt>
+                {% for tag in post.tags %}
+                <dd class="tag">{{ tag }}</dd>
+                {% endfor %}
+                {% comment %}<a href="/blog/tag/{{ tag }}" class="tag"></a>{% endcomment %}
+              </dl>
+            </footer>
+          {% endif %}
         </article>
     </li>
     {% endfor %}
